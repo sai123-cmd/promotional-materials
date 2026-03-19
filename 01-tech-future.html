@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawPersona - 宠物AI智能项圈 | 科技未来风</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* 封面 */
+        .cover {
+            min-height: 100vh;
+            background: 
+                linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(20,20,40,0.95) 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(0,200,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(0,200,255,0.15) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #00d4ff, #00ff88, #00d4ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #00d4ff;
+            letter-spacing: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .product-image {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            margin: 40px auto;
+            box-shadow: 
+                0 0 60px rgba(0,212,255,0.3),
+                0 0 100px rgba(0,212,255,0.1);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 60px rgba(0,212,255,0.3), 0 0 100px rgba(0,212,255,0.1); }
+            50% { box-shadow: 0 0 80px rgba(0,212,255,0.5), 0 0 150px rgba(0,212,255,0.2); }
+        }
+        
+        .cover-desc {
+            font-size: 1.2rem;
+            color: #888;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+        
+        /* 技术特点 */
+        .tech-section {
+            min-height: 100vh;
+            background: #0a0a15;
+            padding: 80px 40px;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #00d4ff;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .tech-card {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(0,0,0,0.5));
+            border: 1px solid rgba(0,212,255,0.3);
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,212,255,0.2);
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .tech-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #00ff88;
+        }
+        
+        .tech-desc {
+            color: #aaa;
+            line-height: 1.6;
+        }
+        
+        /* 功能展示 */
+        .features-section {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #0a0a15 0%, #1a1a2e 100%);
+            padding: 80px 40px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            background: rgba(0,212,255,0.1);
+            border-color: rgba(0,212,255,0.5);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .feature-desc {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        /* 规格参数 */
+        .specs-section {
+            min-height: 100vh;
+            background: #0a0a15;
+            padding: 80px 40px;
+        }
+        
+        .specs-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .spec-label {
+            color: #888;
+        }
+        
+        .spec-value {
+            color: #00d4ff;
+            font-weight: 500;
+        }
+        
+        /* 结尾 */
+        .ending {
+            min-height: 50vh;
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px;
+        }
+        
+        .ending-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: #000;
+            margin-bottom: 20px;
+        }
+        
+        .ending-subtitle {
+            font-size: 1.2rem;
+            color: rgba(0,0,0,0.7);
+        }
+        
+        .cta-button {
+            margin-top: 40px;
+            padding: 20px 60px;
+            background: #000;
+            color: #00d4ff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .tech-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面 -->
+    <section class="cover">
+        <div class="cover-content">
+            <div class="logo">🐾 PawPersona</div>
+            <div class="tagline">宠物AI智能穿戴终端</div>
+            <div class="product-image">🦮</div>
+            <p class="cover-desc">
+                重新定义宠物智能生活<br>
+                UWB精准定位 · 边缘AI计算 · 智能Vlog<br>
+                让每一只宠物都拥有属于自己的AI伴侣
+            </p>
+        </div>
+    </section>
+    
+    <!-- 技术特点 -->
+    <section class="tech-section">
+        <h2 class="section-title">⚡ 核心技术</h2>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">📡</div>
+                <div class="tech-title">UWB超宽带定位</div>
+                <div class="tech-desc">室内定位精度达10cm，室外GPS+北斗双模定位。突破传统定位技术边界，真正实现精准找狗。</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🧠</div>
+                <div class="tech-title">端侧AI NPU</div>
+                <div class="tech-desc">内置神经网络处理器，本地即可完成行为分析、情绪识别、物体检测，保护隐私的同时实现实时响应。</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">📹</div>
+                <div class="tech-title">视觉AI系统</div>
+                <div class="tech-desc">搭载微型摄像头，配合端侧AI实现第一人称视角拍摄，自动捕捉宠物精彩瞬间。</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🔗</div>
+                <div class="tech-title">UWB社交发现</div>
+                <div class="tech-desc">感知周围佩戴同款设备的宠物，自动发现附近"狗友"，开启宠物社交新时代。</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 核心功能 -->
+    <section class="features-section">
+        <h2 class="section-title">🎯 核心功能</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">精准定位</div>
+                <div class="feature-desc">室内10cm精度<br>室外实时追踪</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Life Log</div>
+                <div class="feature-desc">每日生活自动记录<br>生成专属回忆</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎬</div>
+                <div class="feature-title">AI Vlog</div>
+                <div class="feature-desc">智能剪辑精彩片段<br>一键生成视频</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👀</div>
+                <div class="feature-title">视觉找狗</div>
+                <div class="feature-desc">第一人称视角<br>确认宠物状态</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <div class="feature-title">AI健康顾问</div>
+                <div class="feature-desc">数据分析<br>个性化建议</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🐕</div>
+                <div class="feature-title">宠物社交</div>
+                <div class="feature-desc">发现附近狗友<br>安全社交距离</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">❤️</div>
+                <div class="feature-title">健康监测</div>
+                <div class="feature-desc">心率/体温/睡眠<br>全天候守护</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">超长续航</div>
+                <div class="feature-desc">一次充电<br>持久陪伴</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 规格参数 -->
+    <section class="specs-section">
+        <h2 class="section-title">📋 产品规格</h2>
+        <div class="specs-container">
+            <div class="spec-row">
+                <span class="spec-label">产品重量</span>
+                <span class="spec-value">25-35g（超轻设计）</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">电池容量</span>
+                <span class="spec-value">600mAh / 400mAh 可选</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">定位技术</span>
+                <span class="spec-value">UWB + GPS + 北斗</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">室内定位精度</span>
+                <span class="spec-value">10cm</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">防水等级</span>
+                <span class="spec-value">IP68</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">AI芯片</span>
+                <span class="spec-value">端侧神经网络处理器</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">摄像头</span>
+                <span class="spec-value">微型广角摄像头</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">传感器</span>
+                <span class="spec-value">心率/体温/IMU/气压</span>
+            </div>
+            <div class="spec-row">
+                <span class="spec-label">颜色可选</span>
+                <span class="spec-value">极光绿 / 星光蓝 / 落日橙 / 云朵白</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 结尾 -->
+    <section class="ending">
+        <h2 class="ending-title">让智能走进生活</h2>
+        <p class="ending-subtitle">PawPersona - 每一只宠物都值得拥有</p>
+        <button class="cta-button">了解更多 →</button>
+    </section>
+</body>
+</html>

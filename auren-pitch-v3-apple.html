@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auren — 宠物AI智能项圈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800;900&family=SF+Pro+Text:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A2B;
+            --dark: #000000;
+            --dark-secondary: #1d1d1f;
+            --gray: #86868b;
+            --gray-light: #f5f5f7;
+            --white: #ffffff;
+            --glass: rgba(255,255,255,0.04);
+            --glass-border: rgba(255,255,255,0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Noto Sans SC', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* 导航 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        
+        nav a {
+            color: #d1d1d1;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--white);
+        }
+        
+        /* Hero - 苹果风格全屏 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 24px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: clamp(48px, 10vw, 96px);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            animation: fadeIn 1s ease 0.1s both;
+        }
+        
+        .hero h2 {
+            font-size: clamp(24px, 4vw, 40px);
+            font-weight: 500;
+            color: var(--gray);
+            letter-spacing: -0.01em;
+            margin-bottom: 24px;
+            animation: fadeIn 1s ease 0.2s both;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 980px;
+            font-size: 17px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            color: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            text-decoration: underline;
+        }
+        
+        .hero-product {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 0 100px rgba(255,107,53,0.3);
+            animation: fadeIn 1.2s ease 0.4s both;
+        }
+        
+        /* Section - 苹果风格 */
+        .section {
+            padding: 120px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+        }
+        
+        .section-label {
+            font-size: 14px;
+            color: var(--primary);
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+        
+        .section-title {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+        
+        .section-desc {
+            font-size: 21px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        /* 数据网格 - 极简 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        
+        .stat-card {
+            background: var(--dark);
+            padding: 48px 24px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 56px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), #FF9F5A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            font-size: 17px;
+            color: var(--gray);
+        }
+        
+        /* 产品展示 - 大图风格 */
+        .product-showcase {
+            background: var(--dark-secondary);
+            border-radius: 40px;
+            padding: 100px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,107,53,0.1) 0%, transparent 70%);
+        }
+        
+        .product-name {
+            font-size: 80px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+        }
+        
+        .product-name span {
+            color: var(--primary);
+        }
+        
+        .product-tagline {
+            font-size: 28px;
+            color: var(--gray);
+            margin-bottom: 48px;
+        }
+        
+        .product-visual {
+            width: 240px;
+            height: 240px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            margin: 0 auto 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            box-shadow: 0 40px 80px rgba(255,107,53,0.4);
+        }
+        
+        .product-specs {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        
+        .spec-item {
+            text-align: center;
+        }
+        
+        .spec-value {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .spec-label {
+            font-size: 14px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+        
+        /* 功能展示 - 卡片风格 */
+        .features-section {
+            background: var(--dark-secondary);
+            border-radius: 40px;
+            padding: 100px 60px;
+            margin: 40px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .feature-card {
+            background: var(--dark);
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .feature-card:hover {
+            transform: scale(1.02);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,107,53,0.05));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 24px;
+        }
+        
+        .feature-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .feature-desc {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        /* 技术架构 - 分层展示 */
+        .tech-section {
+            padding: 120px 40px;
+        }
+        
+        .tech-layers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+        
+        .tech-layer {
+            background: var(--dark-secondary);
+            border-radius: 24px;
+            padding: 48px 32px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .tech-layer::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -24px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-left: 12px solid var(--dark-secondary);
+        }
+        
+        .tech-layer:last-child::after {
+            display: none;
+        }
+        
+        .tech-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        .tech-subtitle {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+        
+        .tech-items {
+            text-align: left;
+        }
+        
+        .tech-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 15px;
+            color: #d1d1d1;
+        }
+        
+        .tech-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* 团队 - 简洁展示 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+        
+        .team-card {
+            text-align: center;
+        }
+        
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            background: var(--dark-secondary);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            border: 2px solid var(--primary);
+        }
+        
+        .team-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .team-role {
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        
+        .team-bg {
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        /* 融资 - 醒目展示 */
+        .funding-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 40px;
+            margin: 40px;
+            padding: 100px;
+            text-align: center;
+        }
+        
+        .funding-amount {
+            font-size: 100px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        
+        .funding-label {
+            font-size: 24px;
+            opacity: 0.9;
+            margin-bottom: 60px;
+        }
+        
+        .funding-use {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+        }
+        
+        .fund-item {
+            text-align: center;
+        }
+        
+        .fund-percent {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .fund-label {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        
+        /* CTA */
+        .cta-section {
+            padding: 180px 40px;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: clamp(40px, 6vw, 64px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+        
+        .cta-subtitle {
+            font-size: 24px;
+            color: var(--gray);
+            margin-bottom: 32px;
+        }
+        
+        .cta-email {
+            display: inline-block;
+            padding: 18px 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 980px;
+            font-size: 19px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .cta-email:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 12px;
+            color: var(--gray);
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid, .features-grid, .tech-layers, .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .funding-use {
+                flex-wrap: wrap;
+            }
+            .tech-layer::after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .stats-grid, .features-grid, .tech-layers, .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+            .product-name {
+                font-size: 48px;
+            }
+            .funding-amount {
+                font-size: 56px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航 -->
+    <nav>
+        <ul>
+            <li><a href="#">AUREN</a></li>
+            <li><a href="#product">产品</a></li>
+            <li><a href="#technology">技术</a></li>
+            <li><a href="#team">团队</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">Seed Round 2026</div>
+        <h1>AUREN</h1>
+        <h2>让每一只宠物都有自己的数字灵魂</h2>
+        <div class="hero-cta">
+            <a href="#contact" class="btn btn-primary">立即预约</a>
+            <a href="#product" class="btn btn-secondary">了解更多 →</a>
+        </div>
+        <div class="hero-product">📹</div>
+    </section>
+    
+    <!-- 市场 -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-label">市场机遇</div>
+            <h2 class="section-title">万亿级蓝海市场</h2>
+            <p class="section-desc">宠物经济蓬勃发展，智能设备渗透率持续提升</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">$3000亿+</div>
+                <div class="stat-label">全球宠物市场</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">3453亿</div>
+                <div class="stat-label">中国市场规模</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">15.2%</div>
+                <div class="stat-label">年增长率</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">1.2亿</div>
+                <div class="stat-label">养宠人群</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 产品 -->
+    <section id="product" class="product-showcase">
+        <h2 class="product-name">AUREN <span>M1</span></h2>
+        <p class="product-tagline">首款宠物AI智能拍摄设备</p>
+        
+        <div class="product-visual">📹</div>
+        
+        <div class="product-specs">
+            <div class="spec-item">
+                <div class="spec-value">~60g</div>
+                <div class="spec-label">超轻重量</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-value">7-10天</div>
+                <div class="spec-label">超长续航</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-value">GPS+影像</div>
+                <div class="spec-label">双链定位</div>
+            </div>
+            <div class="spec-item">
+                <div class="spec-value">Always-on</div>
+                <div class="spec-label">智能抓拍</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 功能 -->
+    <section class="features-section">
+        <div class="section-header">
+            <div class="section-label">核心功能</div>
+            <h2 class="section-title">重新定义宠物生活</h2>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📹</div>
+                <h3 class="feature-title">智能拍摄</h3>
+                <p class="feature-desc">Always-on智能间隔拍摄，2-5米内8秒抓拍，记录每一个精彩瞬间</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3 class="feature-title">精准定位</h3>
+                <p class="feature-desc">GPS+实时影像双链路，室内外精准追踪，守护宠物安全</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3 class="feature-title">AI情感</h3>
+                <p class="feature-desc">基于情感AI系统分析宠物情绪状态，读懂宠物内心</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">艺术生成</h3>
+                <p class="feature-desc">自动生成可分享的艺术内容，让每张照片都是大片</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔢</div>
+                <h3 class="feature-title">数字分身</h3>
+                <p class="feature-desc">独特MBTI性格建模，为宠物创建数字身份</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3 class="feature-title">宠物社交</h3>
+                <p class="feature-desc">发现附近狗友，建立宠物社交网络</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 技术 -->
+    <section id="technology" class="tech-section">
+        <div class="section-header">
+            <div class="section-label">技术架构</div>
+            <h2 class="section-title">端边云协同</h2>
+            <p class="section-desc">自研技术体系，破解AI硬件不可能三角</p>
+        </div>
+        
+        <div class="tech-layers">
+            <div class="tech-layer">
+                <div class="tech-title">☁️ 云端</div>
+                <div class="tech-subtitle">AI大脑</div>
+                <div class="tech-items">
+                    <div class="tech-item">大模型能力</div>
+                    <div class="tech-item">多Agent服务</div>
+                    <div class="tech-item">内容生成与情绪分析</div>
+                    <div class="tech-item">宠物行为模型训练</div>
+                </div>
+            </div>
+            <div class="tech-layer">
+                <div class="tech-title">📱 边缘侧</div>
+                <div class="tech-subtitle">实时处理</div>
+                <div class="tech-items">
+                    <div class="tech-item">手机App处理</div>
+                    <div class="tech-item">本地AI推理</div>
+                    <div class="tech-item">快速响应与反馈</div>
+                    <div class="tech-item">数据缓存管理</div>
+                </div>
+            </div>
+            <div class="tech-layer">
+                <div class="tech-title">📹 端侧</div>
+                <div class="tech-subtitle">数据采集</div>
+                <div class="tech-items">
+                    <div class="tech-item">持续低功耗采集</div>
+                    <div class="tech-item">多模态数据获取</div>
+                    <div class="tech-item">IMU运动识别</div>
+                    <div class="tech-item">隐私物理屏障</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 团队 -->
+    <section id="team" class="section">
+        <div class="section-header">
+            <div class="section-label">核心团队</div>
+            <h2 class="section-title">上海交大精英团队</h2>
+            <p class="section-desc">技术与商业完美结合</p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar">👤</div>
+                <div class="team-name">曹睿琳</div>
+                <div class="team-role">联合创始人</div>
+                <div class="team-bg">上海交大23级<br>工商管理</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">👤</div>
+                <div class="team-name">毛祎航</div>
+                <div class="team-role">联合创始人</div>
+                <div class="team-bg">上海交大15级<br>高分子专业</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">👤</div>
+                <div class="team-name">谢思坦</div>
+                <div class="team-role">CTO</div>
+                <div class="team-bg">上海交大06级<br>计算机</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">👤</div>
+                <div class="team-name">方晶睿</div>
+                <div class="team-role">CMO</div>
+                <div class="team-bg">上海交大23级<br>工商管理</div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar">👤</div>
+                <div class="team-name">宋心宇</div>
+                <div class="team-role">COO</div>
+                <div class="team-bg">上海交大24级<br>工商管理</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 融资 -->
+    <section class="funding-section">
+        <div class="funding-amount">¥1000万</div>
+        <p class="funding-label">天使轮融资 · 出让10%股权</p>
+        
+        <div class="funding-use">
+            <div class="fund-item">
+                <div class="fund-percent">40%</div>
+                <div class="fund-label">研发投入</div>
+            </div>
+            <div class="fund-item">
+                <div class="fund-percent">30%</div>
+                <div class="fund-label">市场推广</div>
+            </div>
+            <div class="fund-item">
+                <div class="fund-percent">20%</div>
+                <div class="fund-label">团队建设</div>
+            </div>
+            <div class="fund-item">
+                <div class="fund-percent">10%</div>
+                <div class="fund-label">运营储备</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA -->
+    <section id="contact" class="cta-section">
+        <h2 class="cta-title">让每一只宠物都有自己的数字灵魂</h2>
+        <p class="cta-subtitle">加入我们，共同打造"人宠共生"的未来</p>
+        <a href="mailto:569764792@alumni.sjtu.edu.cn" class="cta-email">569764792@alumni.sjtu.edu.cn</a>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Auren Innovation. All rights reserved.</p>
+    </footer>
+</body>
+</html>

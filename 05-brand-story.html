@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawPersona - 品牌故事</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e55a2b;
+            --primary-light: #ff8c5a;
+            --secondary: #ffa726;
+            --accent: #ffcc80;
+            --dark: #1a1a2e;
+            --light: #fff5f0;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* 封面 */
+        .hero {
+            min-height: 100vh;
+            background: 
+                linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255,255,255,0.2) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0,0,0,0.1) 0%, transparent 40%);
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 40px;
+            max-width: 800px;
+        }
+        
+        .logo {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.95);
+            font-weight: 500;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+        
+        .hero-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .hero-icon {
+            width: 90px;
+            height: 90px;
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .hero-icon:nth-child(2) { animation-delay: 0.5s; }
+        .hero-icon:nth-child(3) { animation-delay: 1s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        
+        .hero-desc {
+            color: white;
+            font-size: 1.15rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+        
+        /* 品牌故事 */
+        .story-section {
+            padding: 100px 40px;
+            background: white;
+        }
+        
+        .section-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #888;
+            font-size: 1.1rem;
+        }
+        
+        .story-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .story-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            padding-left: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        
+        .timeline-year {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #222;
+        }
+        
+        .timeline-desc {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* 使命愿景 */
+        .mission-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .mission-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+        }
+        
+        .mission-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .mission-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .mission-desc {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        /* 团队介绍 */
+        .team-section {
+            padding: 100px 40px;
+            background: var(--light);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 25px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(255,107,53,0.1);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(255,107,53,0.2);
+        }
+        
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        
+        .team-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 5px;
+        }
+        
+        .team-role {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .team-desc {
+            color: #888;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .social-icon:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* 核心价值 */
+        .values-section {
+            padding: 100px 40px;
+            background: white;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 40px 25px;
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transform: rotate(-5deg);
+            transition: transform 0.3s;
+        }
+        
+        .value-card:hover .value-icon {
+            transform: rotate(0deg) scale(1.1);
+        }
+        
+        .value-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 12px;
+        }
+        
+        .value-desc {
+            color: #888;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        /* 产品展示 */
+        .product-section {
+            background: var(--dark);
+            padding: 100px 40px;
+            color: white;
+        }
+        
+        .product-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .product-visual {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: 0 30px 80px rgba(255,107,53,0.4);
+        }
+        
+        .product-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--primary-light);
+        }
+        
+        .product-info p {
+            color: #aaa;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .product-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .product-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ccc;
+        }
+        
+        .feature-check {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* 结尾 */
+        .ending {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 80px 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .ending-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .ending-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 40px;
+        }
+        
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .cta-btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: none;
+        }
+        
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .cta-btn.primary {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .cta-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        @media (max-width: 900px) {
+            .team-grid, .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .mission-grid, .product-container {
+                grid-template-columns: 1fr;
+            }
+            .logo { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面 -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="logo">🐾 PawPersona</div>
+            <div class="tagline">因为爱，所以守护</div>
+            
+            <div class="hero-icons">
+                <div class="hero-icon">🐕</div>
+                <div class="hero-icon">📍</div>
+                <div class="hero-icon">🤖</div>
+            </div>
+            
+            <p class="hero-desc">
+                我们相信，每一只宠物都值得拥有更智能的陪伴<br>
+                PawPersona，用科技传递爱与温暖
+            </p>
+        </div>
+    </section>
+    
+    <!-- 品牌故事 -->
+    <section class="story-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>🌟 我们的故事</h2>
+                <p>从一次意外走失开始的故事</p>
+            </div>
+            
+            <div class="story-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2023 · 起点</div>
+                    <div class="timeline-title">一次意外的走失</div>
+                    <div class="timeline-desc">
+                        创始人小明的金毛"豆豆"在公园不慎走失，整整3天才被找回。那3天里，他几乎崩溃——翻遍监控、贴满寻狗启事、每天只睡2个小时。这段经历让他深刻体会到：对于养宠人来说，宠物的安全就是一切。
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2024 · 探索</div>
+                    <div class="timeline-title">寻找解决方案</div>
+                    <div class="timeline-desc">
+                        小明走访了市面上几乎所有的宠物定位设备，结果令人失望：GPS定位误差大、室内完全失效、功能单一...他意识到，这个行业需要一场变革。于是，他决定自己做一个真正解决用户痛点的产品。
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2024 · 组建团队</div>
+                    <div class="timeline-title">志同道合的伙伴</div>
+                    <div class="timeline-desc">
+                        小明找到了来自华为、腾讯、大疆的资深工程师，组成了最初的7人团队。他们中有资深宠物爱好者，有AI算法专家，有硬件大牛——每个人都带着对宠物的爱和对技术的执着走到一起。
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2025 · 突破</div>
+                    <div class="timeline-title">UWB技术突破</div>
+                    <div class="timeline-desc">
+                        经过18个月的研发，团队突破了UWB室内定位技术，实现了10cm的室内定位精度——这是行业首次！同时，端侧AI、视觉找狗、Life Log等创新功能也相继落地。
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2026 · 启航</div>
+                    <div class="timeline-title">PawPersona 正式发布</div>
+                    <div class="timeline-desc">
+                        带着"让每一只宠物都拥有属于自己的AI伴侣"的愿景，PawPersona宠物AI智能项圈正式发布。我们相信，这只是一个开始——未来，我们会让更多宠物和主人享受到科技带来的温暖。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 使命愿景 -->
+    <section class="mission-section">
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-icon">🎯</div>
+                <div class="mission-title">使命</div>
+                <div class="mission-desc">
+                    用AI技术重新定义宠物智能生活，让每一只宠物都能安全、健康、快乐地陪伴在主人身边
+                </div>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">🔮</div>
+                <div class="mission-title">愿景</div>
+                <div class="mission-desc">
+                    成为全球领先的宠物智能设备品牌，构建宠物与主人之间的情感纽带，让爱无距离
+                </div>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">💎</div>
+                <div class="mission-title">价值观</div>
+                <div class="mission-desc">
+                    用户至上 · 技术创新 · 诚信负责 · 热爱宠物 · 持续进化
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 团队介绍 -->
+    <section class="team-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>👥 核心团队</h2>
+                <p>一群热爱宠物、热爱技术的年轻人</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <div class="team-name">李明</div>
+                    <div class="team-role">创始人 & CEO</div>
+                    <div class="team-desc">
+                        前华为产品经理，资深宠物爱好者。主导产品定义与战略规划，坚信技术应该服务于爱。
+                    </div>
+                    <div class="team-social">
+                        <div class="social-icon">📧</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🔬</div>
+                    <div class="team-name">张晓</div>
+                    <div class="team-role">联合创始人 & CTO</div>
+                    <div class="team-desc">
+                        前大疆算法负责人，UWB定位技术专家。负责整体技术架构与AI算法研发。
+                    </div>
+                    <div class="team-social">
+                        <div class="social-icon">📧</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👨‍🎨</div>
+                    <div class="team-name">王磊</div>
+                    <div class="team-role">设计负责人</div>
+                    <div class="team-desc">
+                        前腾讯高级设计师，专注消费电子设计10年。负责产品工业设计与用户体验。
+                    </div>
+                    <div class="team-social">
+                        <div class="social-icon">📧</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👩‍💼</div>
+                    <div class="team-name">陈思</div>
+                    <div class="team-role">运营负责人</div>
+                    <div class="team-desc">
+                        前字节跳动运营总监，擅长用户增长与品牌建设。负责市场推广与用户运营。
+                    </div>
+                    <div class="team-social">
+                        <div class="social-icon">📧</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👨‍🔧</div>
+                    <div class="team-name">刘强</div>
+                    <div class="team-role">硬件负责人</div>
+                    <div class="team-desc">
+                        前小米硬件工程师，精通嵌入式系统与传感器技术。负责硬件设计与供应链。
+                    </div>
+                    <div class="team-social">
+                        <div class="social-icon">📧</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🎓</div>
+                    <div class="team-name">赵雪</div>
+                    <div class="team-role">AI算法负责人</div>
+                    <div class="team-desc">
+                        清华大学AI硕士，前商汤算法工程师。负责端侧AI模型训练与优化。
+                    </div>
+                    <div class="team-social">
+                        <div class="social-icon">📧</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👨‍📱</div>
+                    <div class="team-name">周杰</div>
+                    <div class="team-role">App负责人</div>
+                    <div class="team-desc">
+                        前阿里移动端工程师，擅长iOS与Android开发。负责配套App开发与生态建设。
+                    </div>
+                    <div class="team-social">
+                        <div class="social-icon">📧</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🏫</div>
+                    <div class="team-name">孙悦</div>
+                    <div class="team-role">客户体验负责人</div>
+                    <div class="team-desc">
+                        资深宠物营养师，执业兽医师。负责产品宠物安全性验证与用户教育。
+                    </div>
+                    <div class="team-social">
+                        <div class="social-icon">📧</div>
+                        <div class="social-icon">💼</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 核心价值 -->
+    <section class="values-section">
+        <div class="section-container">
+            <div class="section-title">
+                <h2>💎 核心价值</h2>
+                <p>我们相信什么，我们坚持什么</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <div class="value-title">用户至上</div>
+                    <div class="value-desc">每一个功能都源于用户真实需求，每一次迭代都为了更好体验</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🚀</div>
+                    <div class="value-title">技术创新</div>
+                    <div class="value-desc">用前沿技术解决实际问题，让产品始终保持行业领先</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <div class="value-title">诚信负责</div>
+                    <div class="value-desc">对产品负责，对用户负责，对宠物负责，这是我们的底线</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🐾</div>
+                    <div class="value-title">热爱宠物</div>
+                    <div class="value-desc">团队每个人都养宠物，我们懂宠物，更懂宠物主人的心</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 产品展示 -->
+    <section class="product-section">
+        <div class="product-container">
+            <div class="product-visual">🐾</div>
+            
+            <div class="product-info">
+                <h3>PawPersona 宠物AI智能项圈</h3>
+                <p>
+                    集成UWB定位、端侧AI、视觉系统等前沿技术，为宠物提供全方位的智能守护。
+                    25-35g超轻设计，让宠物佩戴舒适无负担。
+                </p>
+                
+                <div class="product-features">
+                    <div class="product-feature">
+                        <span class="feature-check">✓</span>
+                        <span>UWB精准定位</span>
+                    </div>
+                    <div class="product-feature">
+                        <span class="feature-check">✓</span>
+                        <span>端侧AI NPU</span>
+                    </div>
+                    <div class="product-feature">
+                        <span class="feature-check">✓</span>
+                        <span>视觉找狗</span>
+                    </div>
+                    <div class="product-feature">
+                        <span class="feature-check">✓</span>
+                        <span>Life Log</span>
+                    </div>
+                    <div class="product-feature">
+                        <span class="feature-check">✓</span>
+                        <span>AI Vlog</span>
+                    </div>
+                    <div class="product-feature">
+                        <span class="feature-check">✓</span>
+                        <span>UWB社交</span>
+                    </div>
+                    <div class="product-feature">
+                        <span class="feature-check">✓</span>
+                        <span>健康监测</span>
+                    </div>
+                    <div class="product-feature">
+                        <span class="feature-check">✓</span>
+                        <span>超长续航</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 结尾 -->
+    <section class="ending">
+        <h2 class="ending-title">让爱，无距离</h2>
+        <p class="ending-subtitle">PawPersona - 每一只宠物都值得拥有</p>
+        
+        <div class="cta-group">
+            <button class="cta-btn primary">立即预约</button>
+            <button class="cta-btn secondary">联系我们</button>
+        </div>
+    </section>
+</body>
+</html>

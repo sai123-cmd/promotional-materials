@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawPersona - 温馨可爱风宣传册</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: #fff5f5;
+            color: #4a4a4a;
+        }
+        
+        /* 封面 */
+        .cover {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #fff0f5 0%, #ffe4ec 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,182,193,0.4) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(173,216,230,0.3) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(255,218,185,0.2) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        .cover-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 4rem;
+            color: #ff6b9d;
+            text-shadow: 3px 3px 0 #ffd4e5;
+            margin-bottom: 10px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            color: #ff9eb5;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+        
+        .product-showcase {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+        
+        .pet-badge {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            box-shadow: 0 10px 30px rgba(255,107,157,0.2);
+            animation: wiggle 3s ease-in-out infinite;
+        }
+        
+        .pet-badge:nth-child(2) { animation-delay: 0.5s; }
+        .pet-badge:nth-child(3) { animation-delay: 1s; }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        .cover-desc {
+            font-size: 1.1rem;
+            color: #888;
+            max-width: 500px;
+            line-height: 1.8;
+            background: white;
+            padding: 20px 40px;
+            border-radius: 30px;
+            box-shadow: 0 5px 20px rgba(255,107,157,0.1);
+        }
+        
+        /* 故事区 */
+        .story-section {
+            min-height: 100vh;
+            background: white;
+            padding: 80px 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .story-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: 0 20px 60px rgba(255,107,157,0.15);
+        }
+        
+        .story-content h2 {
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 2.5rem;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+        }
+        
+        .story-content p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #666;
+        }
+        
+        /* 温暖功能 */
+        .warm-features {
+            background: linear-gradient(180deg, #fff0f5 0%, #ffe4ec 100%);
+            padding: 80px 40px;
+        }
+        
+        .section-title {
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #ff6b9d;
+            margin-bottom: 50px;
+        }
+        
+        .features-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .bubble {
+            background: white;
+            border-radius: 30px;
+            padding: 30px 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255,107,157,0.15);
+            transition: transform 0.3s;
+            min-width: 200px;
+        }
+        
+        .bubble:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+        
+        .bubble-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .bubble-title {
+            font-weight: 600;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+        
+        .bubble-desc {
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        /* 卡片展示 */
+        .cards-section {
+            background: white;
+            padding: 80px 40px;
+        }
+        
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pet-card {
+            background: linear-gradient(135deg, #fff5f5, #fff0f5);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+        
+        .pet-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b9d;
+        }
+        
+        .card-emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 1.5rem;
+            color: #ff6b9d;
+            margin-bottom: 15px;
+        }
+        
+        .card-desc {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* 用户见证 */
+        .testimonials {
+            background: linear-gradient(180deg, #ffe4ec 0%, #ffd4e5 100%);
+            padding: 80px 40px;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .testimonial {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .testimonial-content {
+            flex: 1;
+        }
+        
+        .testimonial-text {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author {
+            color: #ff6b9d;
+            font-weight: 500;
+        }
+        
+        /* 结尾 */
+        .ending {
+            background: linear-gradient(135deg, #ff9eb5, #ff6b9d);
+            padding: 80px 40px;
+            text-align: center;
+        }
+        
+        .ending-title {
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+        
+        .ending-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .cta-btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: none;
+        }
+        
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .cta-btn.primary {
+            background: white;
+            color: #ff6b9d;
+        }
+        
+        .cta-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        @media (max-width: 768px) {
+            .story-container, .cards-grid, .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            .logo { font-size: 2.5rem; }
+            .features-bubbles { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面 -->
+    <section class="cover">
+        <div class="cover-content">
+            <div class="logo">🐾 PawPersona</div>
+            <div class="tagline">给毛孩子最贴心的守护</div>
+            
+            <div class="product-showcase">
+                <div class="pet-badge">🐕</div>
+                <div class="pet-badge">🐈</div>
+                <div class="pet-badge">🐰</div>
+            </div>
+            
+            <p class="cover-desc">
+                用AI记录毛孩子的每一个精彩瞬间<br>
+                让陪伴更智能，让爱更贴心
+            </p>
+        </div>
+    </section>
+    
+    <!-- 故事 -->
+    <section class="story-section">
+        <div class="story-container">
+            <div class="story-image">🏠</div>
+            <div class="story-content">
+                <h2>🐾 因为爱，所以守护</h2>
+                <p>
+                    每一个养宠物的人，都希望给毛孩子最好的陪伴。
+                    PawPersona不仅仅是 一个智能设备，更是你与毛孩子之间的情感纽带。
+                    <br><br>
+                    无论你在不在家，它都会替你好<br>
+                    记录它的每一次奔跑、每一次熟睡、每一次开心...
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 温暖功能 -->
+    <section class="warm-features">
+        <h2 class="section-title">✨ 温暖功能 ✨</h2>
+        <div class="features-bubbles">
+            <div class="bubble">
+                <div class="bubble-icon">📍</div>
+                <div class="bubble-title">随时找到它</div>
+                <div class="bubble-desc">室内室外精准定位<br>再也不用担心走丢</div>
+            </div>
+            <div class="bubble">
+                <div class="bubble-icon">📹</div>
+                <div class="bubble-title">看看它在做什么</div>
+                <div class="bubble-desc">随时打开摄像头<br>看看毛孩子在家干嘛</div>
+            </div>
+            <div class="bubble">
+                <div class="bubble-icon">📖</div>
+                <div class="bubble-title">回忆点点滴滴</div>
+                <div class="bubble-desc">自动记录每天生活<br>生成美好回忆</div>
+            </div>
+            <div class="bubble">
+                <div class="bubble-icon">🎬</div>
+                <div class="bubble-title">精彩视频剪辑</div>
+                <div class="bubble-desc">AI自动生成Vlog<br>分享毛孩子的日常</div>
+            </div>
+            <div class="bubble">
+                <div class="bubble-icon">👭</div>
+                <div class="bubble-title">认识新朋友</div>
+                <div class="bubble-desc">发现附近的狗友<br>让毛孩子不孤单</div>
+            </div>
+            <div class="bubble">
+                <div class="bubble-icon">💊</div>
+                <div class="bubble-title">健康提醒</div>
+                <div class="bubble-desc">吃药提醒、体检提醒<br>健康问题早知道</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 卡片展示 -->
+    <section class="cards-section">
+        <h2 class="section-title">🌟 为爱宠而生</h2>
+        <div class="cards-grid">
+            <div class="pet-card">
+                <div class="card-emoji">🐕</div>
+                <div class="card-title">狗狗专属</div>
+                <div class="card-desc">
+                    记录散步路线<br>
+                    分析运动量<br>
+                    发现"狗友"
+                </div>
+            </div>
+            <div class="pet-card">
+                <div class="card-emoji">🐈</div>
+                <div class="card-title">猫咪友好</div>
+                <div class="card-desc">
+                    监测睡眠质量<br>
+                    记录活跃时间<br>
+                    室内活动分析
+                </div>
+            </div>
+            <div class="pet-card">
+                <div class="card-emoji">🐾</div>
+                <div class="card-title">全宠物适用</div>
+                <div class="card-desc">
+                    多种配件可选<br>
+                    轻若无物<br>
+                    舒适佩戴
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 用户见证 -->
+    <section class="testimonials">
+        <h2 class="section-title">💕 铲屎官们说</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <div class="testimonial-avatar">👩</div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">"终于知道我家豆豆每天都在干什么了！看到它一个人在家也玩得很开心，我就放心了~"</p>
+                    <p class="testimonial-author">— 小红，豆豆妈</p>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-avatar">👨</div>
+                <div class="testimonial-content">
+                    <p class="testimonial-text">"上次遛狗的时候不小心松了绳子多亏了定位功能，很快就在公园找到了它！"</p>
+                    <p class="testimonial-author">— 小明，布丁爸</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 结尾 -->
+    <section class="ending">
+        <h2 class="ending-title">给毛孩子一份AI的爱</h2>
+        <p class="ending-subtitle">PawPersona - 因为爱，所以守护</p>
+        <div class="cta-buttons">
+            <button class="cta-btn primary">立即预约</button>
+            <button class="cta-btn secondary">了解更多</button>
+        </div>
+    </section>
+</body>
+</html>
